@@ -88,7 +88,7 @@ export function DashboardShell({ role }: { role: Role }) {
       {NAV[role].map((item) => (
         <Link
           key={item.to}
-          to={item.to}
+          to={item.to as "/"}
           onClick={() => setOpen(false)}
           activeOptions={{ exact: item.to.split("/").length <= 2 }}
           className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"

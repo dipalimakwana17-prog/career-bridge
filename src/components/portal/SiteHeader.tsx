@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { dashboardPath, useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 
-export function Logo({ light }: { light?: boolean }) {
+export function Logo({ light }: { light?: boolean | undefined }) {
   return (
     <Link to="/" className={cn("flex items-center gap-2 font-display text-xl font-extrabold", light ? "text-primary-foreground" : "text-foreground")}>
       <span className="grid size-8 place-items-center rounded-lg bg-accent text-accent-foreground"><BriefcaseBusiness className="size-4" /></span>

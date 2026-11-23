@@ -1,5 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
-import type { Tables, TablesInsert, TablesUpdate } from "@/integrations/supabase/types";
+import type { Json, Tables, TablesInsert, TablesUpdate } from "@/integrations/supabase/types";
 import type {
   Application,
   ApplicationStatus,
@@ -189,7 +189,7 @@ function jobFields(body: Partial<Job> | JobInput): TablesUpdate<"jobs"> {
   if (body.industry !== undefined) fields.industry = body.industry;
   if (body.vacancies !== undefined) fields.vacancies = body.vacancies;
   if (body.deadline !== undefined) fields.deadline = new Date(body.deadline).toISOString();
-  if (body.status !== undefined) fields.status = body.status;
+  if ("status" in body && body.status !== undefined) fields.status = body.status;
   if (body.salaryMin !== undefined) fields.salary_min = body.salaryMin;
   if (body.salaryMax !== undefined) fields.salary_max = body.salaryMax;
   if (body.salaryMin !== undefined || body.salaryMax !== undefined) {
@@ -450,8 +450,8 @@ export const profileService = {
     if (body.technicalSkills !== undefined) fields.technical_skills = body.technicalSkills;
     if (body.softSkills !== undefined) fields.soft_skills = body.softSkills;
     if (body.certifications !== undefined) fields.certifications = body.certifications;
-    if (body.education !== undefined) fields.education = body.education;
-    if (body.experience !== undefined) fields.experience = body.experience;
+    if (body.education !== undefined) fields.education = body.education as unknown as Json;
+    if (body.experience !== undefined) fields.experience = body.experience as unknown as Json;
     if (body.linkedin !== undefined) fields.linkedin = body.linkedin;
     if (body.portfolio !== undefined) fields.portfolio = body.portfolio;
     if (Object.keys(fields).length) {

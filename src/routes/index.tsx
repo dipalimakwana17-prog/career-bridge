@@ -39,7 +39,7 @@ function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-20 pt-32 md:px-6 lg:grid-cols-[1.2fr_1fr]">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 px-3 py-1 text-xs font-medium text-primary-foreground/80">
-              <Sparkles className="size-3.5 text-accent" /> 2,400+ new roles this week
+              <Sparkles className="size-3.5 text-accent" /> {jobs?.total ?? 0} live roles from verified employers
             </span>
             <h1 className="mt-5 text-5xl font-extrabold leading-[1.02] md:text-7xl">
               Work that <span className="text-accent">fits</span> the life you want.
@@ -62,23 +62,23 @@ function Home() {
               <Button type="submit" size="lg" variant="hero">Search jobs</Button>
             </form>
             <div className="mt-8 flex gap-8 text-sm text-primary-foreground/70">
-              <div><p className="font-display text-2xl font-bold text-primary-foreground">48k</p>open roles</div>
-              <div><p className="font-display text-2xl font-bold text-primary-foreground">6.2k</p>companies</div>
-              <div><p className="font-display text-2xl font-bold text-primary-foreground">3 days</p>avg. first reply</div>
+              <div><p className="font-display text-2xl font-bold text-primary-foreground">{jobs?.total ?? 0}</p>open roles</div>
+              <div><p className="font-display text-2xl font-bold text-primary-foreground">{companies.length}</p>companies</div>
+              <div><p className="font-display text-2xl font-bold text-primary-foreground">100%</p>secure accounts</div>
             </div>
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.1 }} className="relative hidden lg:block">
             <img src={hero} alt="Professional working on a laptop in a bright office" className="aspect-[4/5] w-full rounded-3xl object-cover shadow-lift" />
             <div className="absolute -left-8 bottom-10 rounded-2xl bg-card p-4 text-foreground shadow-lift">
-              <p className="text-xs text-muted-foreground">Application update</p>
-              <p className="font-semibold">You're shortlisted at Northwind 🎉</p>
+              <p className="text-xs text-muted-foreground">Application updates</p>
+              <p className="font-semibold">Every status change, all in one place.</p>
             </div>
           </motion.div>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 md:px-6">
-        <div className="mb-8 flex items-end justify-between">
+        <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <h2 className="text-3xl font-bold">Fresh openings</h2>
             <p className="text-muted-foreground">Hand-picked roles posted in the last few days.</p>
@@ -88,6 +88,7 @@ function Home() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {jobs?.items.map((j) => <JobCard key={j.id} job={j} saved={saved.ids.has(j.id)} onToggleSave={() => saved.toggle(j.id)} />)}
         </div>
+        {jobs && jobs.total === 0 && <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">No jobs have been posted yet. Check back soon.</p>}
       </section>
 
       <section className="border-y bg-secondary/50">
@@ -102,6 +103,7 @@ function Home() {
               </Link>
             ))}
           </div>
+          {companies.length === 0 && <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">Employer companies will appear here when they join.</p>}
         </div>
       </section>
 

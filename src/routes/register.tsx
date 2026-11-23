@@ -30,6 +30,7 @@ export const Route = createFileRoute("/register")({
 const schema = z
   .object({
     name: z.string().trim().min(2, "Enter your name").max(80),
+    companyName: z.string().trim().max(120).optional(),
     email: z.string().trim().email("Enter a valid email"),
     password: z.string().min(8, "At least 8 characters"),
     confirm: z.string(),
@@ -39,14 +40,24 @@ const schema = z
 function Register() {
   const search = Route.useSearch();
   const [role, setRole] = useState<"candidate" | "recruiter">(search.role ?? "candidate");
+  const [registered, setRegistered] = useState(false);
   const { setSession } = useAuth();
   const navigate = useNavigate();
   const form = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema) });
   const e = form.formState.errors;
 
   const onSubmit = form.handleSubmit(async (v) => {
+    if (role === "recruiter" && !v.companyName?.trim()) {
+      form.setError("companyName", { message: "Enter your company name" });
+      return;
+    }
     try {
-      const { token, user } = await authService.register({ name: v.name, email: v.email, password: v.password, role });
+      const { token, user, requiresConfirmation } = await authService.register({ name: v.name, email: v.email, password: v.password, role, companyName: v.companyName });
+      if (requiresConfirmation) {
+        setRegistered(true);
+        toast.success("Check your email to confirm your account");
+        return;
+      }
       setSession(token, user);
       toast.success("Account created");
       navigate({ to: dashboardPath(user.role) });
@@ -54,6 +65,17 @@ function Register() {
       toast.error((err as Error).message);
     }
   });
+
+  if (registered) {
+    return (
+      <AuthLayout title="Confirm your email" subtitle="Your account has been created.">
+        <div className="space-y-5 text-center">
+          <p className="text-sm text-muted-foreground">Open the confirmation link sent to your email, then return here to sign in.</p>
+          <Button asChild className="w-full" size="lg"><Link to="/login">Go to sign in</Link></Button>
+        </div>
+      </AuthLayout>
+    );
+  }
 
   return (
     <AuthLayout title="Create your account" subtitle="It takes less than a minute.">
@@ -64,6 +86,13 @@ function Register() {
         </TabsList>
       </Tabs>
       <form onSubmit={onSubmit} className="mt-6 space-y-4">
+        {role === "recruiter" && (
+          <div className="space-y-2">
+            <Label htmlFor="companyName">Company name</Label>
+            <Input id="companyName" type="text" {...form.register("companyName")} />
+            {e.companyName && <p className="text-sm text-destructive">{e.companyName.message}</p>}
+          </div>
+        )}
         {([
           ["name", role === "recruiter" ? "Your name" : "Full name", "text"],
           ["email", role === "recruiter" ? "Work email" : "Email", "email"],

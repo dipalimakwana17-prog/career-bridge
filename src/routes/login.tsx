@@ -30,13 +30,11 @@ const schema = z.object({
   password: z.string().min(6, "At least 6 characters"),
 });
 
-const DEMO: Record<Role, string> = { candidate: "candidate@demo.com", recruiter: "recruiter@demo.com", admin: "admin@demo.com" };
-
 function Login() {
   const [role, setRole] = useState<Role>("candidate");
   const { setSession } = useAuth();
   const navigate = useNavigate();
-  const form = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema), defaultValues: { email: DEMO.candidate, password: "demo1234" } });
+  const form = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema), defaultValues: { email: "", password: "" } });
 
   const onSubmit = form.handleSubmit(async (values) => {
     try {
@@ -51,7 +49,7 @@ function Login() {
 
   return (
     <AuthLayout title="Welcome back" subtitle="Sign in to continue to your dashboard.">
-      <Tabs value={role} onValueChange={(v) => { setRole(v as Role); form.setValue("email", DEMO[v as Role]); }}>
+      <Tabs value={role} onValueChange={(v) => setRole(v as Role)}>
         <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="candidate">Job seeker</TabsTrigger>
           <TabsTrigger value="recruiter">Employer</TabsTrigger>
@@ -61,18 +59,18 @@ function Login() {
       <form onSubmit={onSubmit} className="mt-6 space-y-4">
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" type="email" {...form.register("email")} />
+          <Input id="email" type="email" autoComplete="email" {...form.register("email")} />
           {form.formState.errors.email && <p className="text-sm text-destructive">{form.formState.errors.email.message}</p>}
         </div>
         <div className="space-y-2">
           <Label htmlFor="password">Password</Label>
-          <Input id="password" type="password" {...form.register("password")} />
+          <Input id="password" type="password" autoComplete="current-password" {...form.register("password")} />
           {form.formState.errors.password && <p className="text-sm text-destructive">{form.formState.errors.password.message}</p>}
         </div>
         <Button type="submit" className="w-full" size="lg" disabled={form.formState.isSubmitting}>
           {form.formState.isSubmitting ? "Signing in…" : "Sign in"}
         </Button>
-        <p className="rounded-lg bg-secondary p-3 text-xs text-secondary-foreground">Demo accounts are pre-filled — any password of 6+ characters works.</p>
+        <p className="rounded-lg bg-secondary p-3 text-xs text-secondary-foreground">Use the email and password for your confirmed Hirely account.</p>
         <p className="text-center text-sm text-muted-foreground">New here? <Link to="/register" className="font-semibold text-primary">Create an account</Link></p>
       </form>
     </AuthLayout>

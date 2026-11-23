@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795403422251,
+      "tag": "0000_create_job_portal_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795403465234,
+      "tag": "0001_secure_job_portal_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795403538032,
+      "tag": "0002_add_public_job_applicant_counts",
+      "breakpoints": true
+    }
+  ]
 }

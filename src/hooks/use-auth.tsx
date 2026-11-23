@@ -1,23 +1,13 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { TOKEN_KEY } from "@/lib/api/client";
+import { supabase } from "@/integrations/supabase/client";
+import { authService } from "@/lib/api/services";
 import type { User } from "@/lib/api/types";
-
-const USER_KEY = "jobs_portal_user";
-
-export function getStoredUser(): User | null {
-  if (typeof window === "undefined") return null;
-  try {
-    return JSON.parse(localStorage.getItem(USER_KEY) ?? "null");
-  } catch {
-    return null;
-  }
-}
 
 interface AuthCtx {
   user: User | null;
   ready: boolean;
   setSession: (token: string, user: User) => void;
-  logout: () => void;
+  logout: () => Promise<void>;
 }
 
 const Ctx = createContext<AuthCtx | null>(null);
@@ -25,23 +15,56 @@ const Ctx = createContext<AuthCtx | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
+
   useEffect(() => {
-    setUser(getStoredUser());
-    setReady(true);
+    let active = true;
+    const load = async () => {
+      try {
+        const account = await authService.me();
+        if (active) setUser(account);
+      } catch {
+        if (active) setUser(null);
+      } finally {
+        if (active) setReady(true);
+      }
+    };
+    void load();
+
+    const { data: subscription } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT" || !session) {
+        if (active) {
+          setUser(null);
+          setReady(true);
+        }
+        return;
+      }
+      if (event === "SIGNED_IN" || event === "USER_UPDATED") {
+        window.setTimeout(() => {
+          if (!active) return;
+          authService.me().then((account) => {
+            if (active) setUser(account);
+          }).catch(() => {
+            if (active) setUser(null);
+          });
+        }, 0);
+      }
+    });
+
+    return () => {
+      active = false;
+      subscription.subscription.unsubscribe();
+    };
   }, []);
+
   return (
     <Ctx.Provider
       value={{
         user,
         ready,
-        setSession: (token, u) => {
-          localStorage.setItem(TOKEN_KEY, token);
-          localStorage.setItem(USER_KEY, JSON.stringify(u));
-          setUser(u);
-        },
-        logout: () => {
-          localStorage.removeItem(TOKEN_KEY);
-          localStorage.removeItem(USER_KEY);
+        setSession: (_token, account) => setUser(account),
+        logout: async () => {
+          const { error } = await supabase.auth.signOut();
+          if (error) throw new Error(error.message);
           setUser(null);
         },
       }}

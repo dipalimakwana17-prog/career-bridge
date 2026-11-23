@@ -13,11 +13,11 @@ const logoTone: Record<string, string> = {
   "5": "bg-secondary text-secondary-foreground",
 };
 
-export function CompanyLogo({ company, size = "md" }: { company: Pick<Company, "logo" | "color">; size?: "sm" | "md" | "lg" }) {
+export function CompanyLogo({ company, size = "md" }: { company: Pick<Company, "logo" | "color" | "name">; size?: "sm" | "md" | "lg" }) {
   const s = size === "sm" ? "size-9 text-xs" : size === "lg" ? "size-16 text-xl" : "size-12 text-sm";
   return (
-    <div className={cn("grid shrink-0 place-items-center rounded-xl font-display font-bold", s, logoTone[company.color] ?? logoTone["1"])}>
-      {company.logo}
+    <div className={cn("grid shrink-0 place-items-center overflow-hidden rounded-xl font-display font-bold", s, logoTone[company.color] ?? logoTone["1"])}>
+      {/^https?:\/\//.test(company.logo) ? <img src={company.logo} alt={`${company.name} logo`} className="h-full w-full object-cover" /> : company.logo}
     </div>
   );
 }

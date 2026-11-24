@@ -30,6 +30,7 @@ import { Route as RecruiterCompanyRouteImport } from './routes/recruiter.company
 import { Route as RecruiterJobsRouteImport } from './routes/recruiter.jobs'
 import { Route as RecruiterPostJobRouteImport } from './routes/recruiter.post-job'
 import { Route as RecruiterSettingsRouteImport } from './routes/recruiter.settings'
+import { Route as RecruiterJobsIndexRouteImport } from './routes/recruiter.jobs.index'
 import { Route as RecruiterJobsJobIdEditRouteImport } from './routes/recruiter.jobs.$jobId.edit'
 
 const IndexRoute = IndexRouteImport.update({
@@ -137,6 +138,11 @@ const RecruiterSettingsRoute = RecruiterSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => RecruiterRoute,
 } as any)
+const RecruiterJobsIndexRoute = RecruiterJobsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RecruiterJobsRoute,
+} as any)
 const RecruiterJobsJobIdEditRoute = RecruiterJobsJobIdEditRouteImport.update({
   id: '/$jobId/edit',
   path: '/$jobId/edit',
@@ -165,6 +171,7 @@ export interface FileRoutesByFullPath {
   '/candidate/': typeof CandidateIndexRoute
   '/jobs/': typeof JobsIndexRoute
   '/recruiter/': typeof RecruiterIndexRoute
+  '/recruiter/jobs/': typeof RecruiterJobsIndexRoute
   '/recruiter/jobs/$jobId/edit': typeof RecruiterJobsJobIdEditRoute
 }
 export interface FileRoutesByTo {
@@ -179,13 +186,13 @@ export interface FileRoutesByTo {
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/recruiter/applicants': typeof RecruiterApplicantsRoute
   '/recruiter/company': typeof RecruiterCompanyRoute
-  '/recruiter/jobs': typeof RecruiterJobsRouteWithChildren
   '/recruiter/post-job': typeof RecruiterPostJobRoute
   '/recruiter/settings': typeof RecruiterSettingsRoute
   '/admin': typeof AdminIndexRoute
   '/candidate': typeof CandidateIndexRoute
   '/jobs': typeof JobsIndexRoute
   '/recruiter': typeof RecruiterIndexRoute
+  '/recruiter/jobs': typeof RecruiterJobsIndexRoute
   '/recruiter/jobs/$jobId/edit': typeof RecruiterJobsJobIdEditRoute
 }
 export interface FileRoutesById {
@@ -211,6 +218,7 @@ export interface FileRoutesById {
   '/candidate/': typeof CandidateIndexRoute
   '/jobs/': typeof JobsIndexRoute
   '/recruiter/': typeof RecruiterIndexRoute
+  '/recruiter/jobs/': typeof RecruiterJobsIndexRoute
   '/recruiter/jobs/$jobId/edit': typeof RecruiterJobsJobIdEditRoute
 }
 export interface FileRouteTypes {
@@ -237,6 +245,7 @@ export interface FileRouteTypes {
     | '/candidate/'
     | '/jobs/'
     | '/recruiter/'
+    | '/recruiter/jobs/'
     | '/recruiter/jobs/$jobId/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -251,13 +260,13 @@ export interface FileRouteTypes {
     | '/jobs/$jobId'
     | '/recruiter/applicants'
     | '/recruiter/company'
-    | '/recruiter/jobs'
     | '/recruiter/post-job'
     | '/recruiter/settings'
     | '/admin'
     | '/candidate'
     | '/jobs'
     | '/recruiter'
+    | '/recruiter/jobs'
     | '/recruiter/jobs/$jobId/edit'
   id:
     | '__root__'
@@ -282,6 +291,7 @@ export interface FileRouteTypes {
     | '/candidate/'
     | '/jobs/'
     | '/recruiter/'
+    | '/recruiter/jobs/'
     | '/recruiter/jobs/$jobId/edit'
   fileRoutesById: FileRoutesById
 }
@@ -445,6 +455,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecruiterSettingsRouteImport
       parentRoute: typeof RecruiterRoute
     }
+    '/recruiter/jobs/': {
+      id: '/recruiter/jobs/'
+      path: '/'
+      fullPath: '/recruiter/jobs/'
+      preLoaderRoute: typeof RecruiterJobsIndexRouteImport
+      parentRoute: typeof RecruiterJobsRoute
+    }
     '/recruiter/jobs/$jobId/edit': {
       id: '/recruiter/jobs/$jobId/edit'
       path: '/$jobId/edit'
@@ -488,10 +505,12 @@ const CandidateRouteWithChildren = CandidateRoute._addFileChildren(
 )
 
 interface RecruiterJobsRouteChildren {
+  RecruiterJobsIndexRoute: typeof RecruiterJobsIndexRoute
   RecruiterJobsJobIdEditRoute: typeof RecruiterJobsJobIdEditRoute
 }
 
 const RecruiterJobsRouteChildren: RecruiterJobsRouteChildren = {
+  RecruiterJobsIndexRoute: RecruiterJobsIndexRoute,
   RecruiterJobsJobIdEditRoute: RecruiterJobsJobIdEditRoute,
 }
 

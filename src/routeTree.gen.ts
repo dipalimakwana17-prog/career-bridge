@@ -17,9 +17,20 @@ import { Route as RecruiterRouteImport } from './routes/recruiter'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as CandidateIndexRouteImport } from './routes/candidate.index'
+import { Route as CandidateApplicationsRouteImport } from './routes/candidate.applications'
+import { Route as CandidateInterviewsRouteImport } from './routes/candidate.interviews'
+import { Route as CandidateProfileRouteImport } from './routes/candidate.profile'
+import { Route as CandidateSavedRouteImport } from './routes/candidate.saved'
+import { Route as CandidateSettingsRouteImport } from './routes/candidate.settings'
 import { Route as JobsIndexRouteImport } from './routes/jobs.index'
 import { Route as JobsJobIdRouteImport } from './routes/jobs.$jobId'
 import { Route as RecruiterIndexRouteImport } from './routes/recruiter.index'
+import { Route as RecruiterApplicantsRouteImport } from './routes/recruiter.applicants'
+import { Route as RecruiterCompanyRouteImport } from './routes/recruiter.company'
+import { Route as RecruiterJobsRouteImport } from './routes/recruiter.jobs'
+import { Route as RecruiterPostJobRouteImport } from './routes/recruiter.post-job'
+import { Route as RecruiterSettingsRouteImport } from './routes/recruiter.settings'
+import { Route as RecruiterJobsJobIdEditRouteImport } from './routes/recruiter.jobs.$jobId.edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -61,6 +72,31 @@ const CandidateIndexRoute = CandidateIndexRouteImport.update({
   path: '/',
   getParentRoute: () => CandidateRoute,
 } as any)
+const CandidateApplicationsRoute = CandidateApplicationsRouteImport.update({
+  id: '/applications',
+  path: '/applications',
+  getParentRoute: () => CandidateRoute,
+} as any)
+const CandidateInterviewsRoute = CandidateInterviewsRouteImport.update({
+  id: '/interviews',
+  path: '/interviews',
+  getParentRoute: () => CandidateRoute,
+} as any)
+const CandidateProfileRoute = CandidateProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => CandidateRoute,
+} as any)
+const CandidateSavedRoute = CandidateSavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => CandidateRoute,
+} as any)
+const CandidateSettingsRoute = CandidateSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => CandidateRoute,
+} as any)
 const JobsIndexRoute = JobsIndexRouteImport.update({
   id: '/jobs/',
   path: '/jobs/',
@@ -76,6 +112,36 @@ const RecruiterIndexRoute = RecruiterIndexRouteImport.update({
   path: '/',
   getParentRoute: () => RecruiterRoute,
 } as any)
+const RecruiterApplicantsRoute = RecruiterApplicantsRouteImport.update({
+  id: '/applicants',
+  path: '/applicants',
+  getParentRoute: () => RecruiterRoute,
+} as any)
+const RecruiterCompanyRoute = RecruiterCompanyRouteImport.update({
+  id: '/company',
+  path: '/company',
+  getParentRoute: () => RecruiterRoute,
+} as any)
+const RecruiterJobsRoute = RecruiterJobsRouteImport.update({
+  id: '/jobs',
+  path: '/jobs',
+  getParentRoute: () => RecruiterRoute,
+} as any)
+const RecruiterPostJobRoute = RecruiterPostJobRouteImport.update({
+  id: '/post-job',
+  path: '/post-job',
+  getParentRoute: () => RecruiterRoute,
+} as any)
+const RecruiterSettingsRoute = RecruiterSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => RecruiterRoute,
+} as any)
+const RecruiterJobsJobIdEditRoute = RecruiterJobsJobIdEditRouteImport.update({
+  id: '/$jobId/edit',
+  path: '/$jobId/edit',
+  getParentRoute: () => RecruiterJobsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -84,21 +150,43 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/recruiter': typeof RecruiterRouteWithChildren
   '/register': typeof RegisterRoute
+  '/candidate/applications': typeof CandidateApplicationsRoute
+  '/candidate/interviews': typeof CandidateInterviewsRoute
+  '/candidate/profile': typeof CandidateProfileRoute
+  '/candidate/saved': typeof CandidateSavedRoute
+  '/candidate/settings': typeof CandidateSettingsRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
+  '/recruiter/applicants': typeof RecruiterApplicantsRoute
+  '/recruiter/company': typeof RecruiterCompanyRoute
+  '/recruiter/jobs': typeof RecruiterJobsRouteWithChildren
+  '/recruiter/post-job': typeof RecruiterPostJobRoute
+  '/recruiter/settings': typeof RecruiterSettingsRoute
   '/admin/': typeof AdminIndexRoute
   '/candidate/': typeof CandidateIndexRoute
   '/jobs/': typeof JobsIndexRoute
   '/recruiter/': typeof RecruiterIndexRoute
+  '/recruiter/jobs/$jobId/edit': typeof RecruiterJobsJobIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/candidate/applications': typeof CandidateApplicationsRoute
+  '/candidate/interviews': typeof CandidateInterviewsRoute
+  '/candidate/profile': typeof CandidateProfileRoute
+  '/candidate/saved': typeof CandidateSavedRoute
+  '/candidate/settings': typeof CandidateSettingsRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
+  '/recruiter/applicants': typeof RecruiterApplicantsRoute
+  '/recruiter/company': typeof RecruiterCompanyRoute
+  '/recruiter/jobs': typeof RecruiterJobsRouteWithChildren
+  '/recruiter/post-job': typeof RecruiterPostJobRoute
+  '/recruiter/settings': typeof RecruiterSettingsRoute
   '/admin': typeof AdminIndexRoute
   '/candidate': typeof CandidateIndexRoute
   '/jobs': typeof JobsIndexRoute
   '/recruiter': typeof RecruiterIndexRoute
+  '/recruiter/jobs/$jobId/edit': typeof RecruiterJobsJobIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -108,11 +196,22 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/recruiter': typeof RecruiterRouteWithChildren
   '/register': typeof RegisterRoute
+  '/candidate/applications': typeof CandidateApplicationsRoute
+  '/candidate/interviews': typeof CandidateInterviewsRoute
+  '/candidate/profile': typeof CandidateProfileRoute
+  '/candidate/saved': typeof CandidateSavedRoute
+  '/candidate/settings': typeof CandidateSettingsRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
+  '/recruiter/applicants': typeof RecruiterApplicantsRoute
+  '/recruiter/company': typeof RecruiterCompanyRoute
+  '/recruiter/jobs': typeof RecruiterJobsRouteWithChildren
+  '/recruiter/post-job': typeof RecruiterPostJobRoute
+  '/recruiter/settings': typeof RecruiterSettingsRoute
   '/admin/': typeof AdminIndexRoute
   '/candidate/': typeof CandidateIndexRoute
   '/jobs/': typeof JobsIndexRoute
   '/recruiter/': typeof RecruiterIndexRoute
+  '/recruiter/jobs/$jobId/edit': typeof RecruiterJobsJobIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -123,21 +222,43 @@ export interface FileRouteTypes {
     | '/login'
     | '/recruiter'
     | '/register'
+    | '/candidate/applications'
+    | '/candidate/interviews'
+    | '/candidate/profile'
+    | '/candidate/saved'
+    | '/candidate/settings'
     | '/jobs/$jobId'
+    | '/recruiter/applicants'
+    | '/recruiter/company'
+    | '/recruiter/jobs'
+    | '/recruiter/post-job'
+    | '/recruiter/settings'
     | '/admin/'
     | '/candidate/'
     | '/jobs/'
     | '/recruiter/'
+    | '/recruiter/jobs/$jobId/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
     | '/register'
+    | '/candidate/applications'
+    | '/candidate/interviews'
+    | '/candidate/profile'
+    | '/candidate/saved'
+    | '/candidate/settings'
     | '/jobs/$jobId'
+    | '/recruiter/applicants'
+    | '/recruiter/company'
+    | '/recruiter/jobs'
+    | '/recruiter/post-job'
+    | '/recruiter/settings'
     | '/admin'
     | '/candidate'
     | '/jobs'
     | '/recruiter'
+    | '/recruiter/jobs/$jobId/edit'
   id:
     | '__root__'
     | '/'
@@ -146,11 +267,22 @@ export interface FileRouteTypes {
     | '/login'
     | '/recruiter'
     | '/register'
+    | '/candidate/applications'
+    | '/candidate/interviews'
+    | '/candidate/profile'
+    | '/candidate/saved'
+    | '/candidate/settings'
     | '/jobs/$jobId'
+    | '/recruiter/applicants'
+    | '/recruiter/company'
+    | '/recruiter/jobs'
+    | '/recruiter/post-job'
+    | '/recruiter/settings'
     | '/admin/'
     | '/candidate/'
     | '/jobs/'
     | '/recruiter/'
+    | '/recruiter/jobs/$jobId/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -222,6 +354,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CandidateIndexRouteImport
       parentRoute: typeof CandidateRoute
     }
+    '/candidate/applications': {
+      id: '/candidate/applications'
+      path: '/applications'
+      fullPath: '/candidate/applications'
+      preLoaderRoute: typeof CandidateApplicationsRouteImport
+      parentRoute: typeof CandidateRoute
+    }
+    '/candidate/interviews': {
+      id: '/candidate/interviews'
+      path: '/interviews'
+      fullPath: '/candidate/interviews'
+      preLoaderRoute: typeof CandidateInterviewsRouteImport
+      parentRoute: typeof CandidateRoute
+    }
+    '/candidate/profile': {
+      id: '/candidate/profile'
+      path: '/profile'
+      fullPath: '/candidate/profile'
+      preLoaderRoute: typeof CandidateProfileRouteImport
+      parentRoute: typeof CandidateRoute
+    }
+    '/candidate/saved': {
+      id: '/candidate/saved'
+      path: '/saved'
+      fullPath: '/candidate/saved'
+      preLoaderRoute: typeof CandidateSavedRouteImport
+      parentRoute: typeof CandidateRoute
+    }
+    '/candidate/settings': {
+      id: '/candidate/settings'
+      path: '/settings'
+      fullPath: '/candidate/settings'
+      preLoaderRoute: typeof CandidateSettingsRouteImport
+      parentRoute: typeof CandidateRoute
+    }
     '/jobs/': {
       id: '/jobs/'
       path: '/jobs'
@@ -243,6 +410,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecruiterIndexRouteImport
       parentRoute: typeof RecruiterRoute
     }
+    '/recruiter/applicants': {
+      id: '/recruiter/applicants'
+      path: '/applicants'
+      fullPath: '/recruiter/applicants'
+      preLoaderRoute: typeof RecruiterApplicantsRouteImport
+      parentRoute: typeof RecruiterRoute
+    }
+    '/recruiter/company': {
+      id: '/recruiter/company'
+      path: '/company'
+      fullPath: '/recruiter/company'
+      preLoaderRoute: typeof RecruiterCompanyRouteImport
+      parentRoute: typeof RecruiterRoute
+    }
+    '/recruiter/jobs': {
+      id: '/recruiter/jobs'
+      path: '/jobs'
+      fullPath: '/recruiter/jobs'
+      preLoaderRoute: typeof RecruiterJobsRouteImport
+      parentRoute: typeof RecruiterRoute
+    }
+    '/recruiter/post-job': {
+      id: '/recruiter/post-job'
+      path: '/post-job'
+      fullPath: '/recruiter/post-job'
+      preLoaderRoute: typeof RecruiterPostJobRouteImport
+      parentRoute: typeof RecruiterRoute
+    }
+    '/recruiter/settings': {
+      id: '/recruiter/settings'
+      path: '/settings'
+      fullPath: '/recruiter/settings'
+      preLoaderRoute: typeof RecruiterSettingsRouteImport
+      parentRoute: typeof RecruiterRoute
+    }
+    '/recruiter/jobs/$jobId/edit': {
+      id: '/recruiter/jobs/$jobId/edit'
+      path: '/$jobId/edit'
+      fullPath: '/recruiter/jobs/$jobId/edit'
+      preLoaderRoute: typeof RecruiterJobsJobIdEditRouteImport
+      parentRoute: typeof RecruiterJobsRoute
+    }
   }
 }
 
@@ -257,10 +466,20 @@ const AdminRouteChildren: AdminRouteChildren = {
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface CandidateRouteChildren {
+  CandidateApplicationsRoute: typeof CandidateApplicationsRoute
+  CandidateInterviewsRoute: typeof CandidateInterviewsRoute
+  CandidateProfileRoute: typeof CandidateProfileRoute
+  CandidateSavedRoute: typeof CandidateSavedRoute
+  CandidateSettingsRoute: typeof CandidateSettingsRoute
   CandidateIndexRoute: typeof CandidateIndexRoute
 }
 
 const CandidateRouteChildren: CandidateRouteChildren = {
+  CandidateApplicationsRoute: CandidateApplicationsRoute,
+  CandidateInterviewsRoute: CandidateInterviewsRoute,
+  CandidateProfileRoute: CandidateProfileRoute,
+  CandidateSavedRoute: CandidateSavedRoute,
+  CandidateSettingsRoute: CandidateSettingsRoute,
   CandidateIndexRoute: CandidateIndexRoute,
 }
 
@@ -268,11 +487,33 @@ const CandidateRouteWithChildren = CandidateRoute._addFileChildren(
   CandidateRouteChildren,
 )
 
+interface RecruiterJobsRouteChildren {
+  RecruiterJobsJobIdEditRoute: typeof RecruiterJobsJobIdEditRoute
+}
+
+const RecruiterJobsRouteChildren: RecruiterJobsRouteChildren = {
+  RecruiterJobsJobIdEditRoute: RecruiterJobsJobIdEditRoute,
+}
+
+const RecruiterJobsRouteWithChildren = RecruiterJobsRoute._addFileChildren(
+  RecruiterJobsRouteChildren,
+)
+
 interface RecruiterRouteChildren {
+  RecruiterApplicantsRoute: typeof RecruiterApplicantsRoute
+  RecruiterCompanyRoute: typeof RecruiterCompanyRoute
+  RecruiterJobsRoute: typeof RecruiterJobsRouteWithChildren
+  RecruiterPostJobRoute: typeof RecruiterPostJobRoute
+  RecruiterSettingsRoute: typeof RecruiterSettingsRoute
   RecruiterIndexRoute: typeof RecruiterIndexRoute
 }
 
 const RecruiterRouteChildren: RecruiterRouteChildren = {
+  RecruiterApplicantsRoute: RecruiterApplicantsRoute,
+  RecruiterCompanyRoute: RecruiterCompanyRoute,
+  RecruiterJobsRoute: RecruiterJobsRouteWithChildren,
+  RecruiterPostJobRoute: RecruiterPostJobRoute,
+  RecruiterSettingsRoute: RecruiterSettingsRoute,
   RecruiterIndexRoute: RecruiterIndexRoute,
 }
 

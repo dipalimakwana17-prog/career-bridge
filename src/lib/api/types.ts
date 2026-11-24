@@ -79,6 +79,7 @@ export interface Application {
   status: ApplicationStatus;
   appliedAt: string;
   interviewAt?: string;
+  interviewMode?: Interview["mode"];
   resumeUrl: string;
 }
 
@@ -105,6 +106,7 @@ export interface CandidateProfile {
   about: string;
   avatar?: string;
   resumeName?: string;
+  resumeUrl?: string;
   technicalSkills: string[];
   softSkills: string[];
   certifications: string[];

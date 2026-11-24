@@ -17,6 +17,7 @@ export function useSavedJobs() {
       toast.success(r.saved ? "Saved to your wishlist" : "Removed from saved jobs");
       qc.invalidateQueries({ queryKey: ["saved"] });
     },
+    onError: (error: Error) => toast.error(error.message),
   });
   return {
     ids,

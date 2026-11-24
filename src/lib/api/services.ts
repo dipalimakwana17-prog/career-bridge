@@ -162,6 +162,7 @@ async function mapApplications(rows: ApplicationRecord[]): Promise<Application[]
       status: fromDbStatus(row.application_status),
       appliedAt: row.applied_at,
       interviewAt: row.interview_at ?? undefined,
+      interviewMode: row.interview_mode as Interview["mode"] | undefined,
       resumeUrl: row.resume_url ?? "",
     };
   }));
@@ -427,6 +428,7 @@ export const profileService = {
       location: p.location,
       about: p.about,
       resumeName: p.resume_name ?? undefined,
+      resumeUrl: p.resume_url ?? undefined,
       technicalSkills: p.technical_skills,
       softSkills: p.soft_skills,
       certifications: p.certifications,
@@ -527,7 +529,7 @@ export const interviewService = {
       company: a.job.company.name,
       candidateName: a.candidateName,
       at: a.interviewAt!,
-      mode: "Video" as const,
+      mode: a.interviewMode ?? "Video",
     }));
   },
 };

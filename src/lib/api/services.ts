@@ -135,9 +135,9 @@ async function mapJob(row: JobRecord): Promise<Job> {
   };
 }
 
-const fromDbStatus = (status: string): ApplicationStatus =>
+export const fromDbStatus = (status: string): ApplicationStatus =>
   status === "Pending" ? "Applied" : status === "Reviewed" ? "Under Review" : status === "Accepted" ? "Selected" : status as ApplicationStatus;
-const toDbStatus = (status: ApplicationStatus) =>
+export const toDbStatus = (status: ApplicationStatus) =>
   status === "Applied" ? "Pending" : status === "Under Review" ? "Reviewed" : status === "Selected" ? "Accepted" : status;
 
 async function mapApplications(rows: ApplicationRecord[]): Promise<Application[]> {

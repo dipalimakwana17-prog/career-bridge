@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Keep Cloud data access in `src/lib/api/services.ts` and preserve the existing portal UI; database access rules remain the security authority so components stay consistent and permissions cannot be bypassed by navigation changes.
